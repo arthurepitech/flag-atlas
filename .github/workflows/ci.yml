@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1' # weekly, for new vulnerabilities in unchanged dependencies
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TRIVY: aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
+  GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+  HADOLINT: hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+
+jobs:
+  app:
+    name: Typecheck, tests and browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Typecheck, tests, data check, unused code and import cycles
+        run: npm run verify
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Browser tests (desktop and mobile)
+        run: npx playwright install --with-deps chromium && npm run test:e2e
+
+  secrets:
+    name: Secret scanning (whole history)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gitleaks
+        run: docker run --rm -v "$PWD:/repo:ro" "$GITLEAKS" git --no-banner --redact /repo
+
+  codeql:
+    name: CodeQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: javascript-typescript, actions
+          queries: security-extended
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+
+  image:
+    name: Container image (lint, scan, SBOM, hardened run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - name: Lint the deploy script
+        run: shellcheck deploy/deploy.sh
+      - name: Lint the Dockerfile
+        run: docker run --rm -i "$HADOLINT" < Dockerfile
+      - name: Misconfigurations in the Dockerfile
+        run: docker run --rm -v trivy-cache:/root/.cache -v "$PWD:/src:ro" "$TRIVY" config --exit-code 1 /src
+      - name: Build the image
+        run: docker build -t flag-atlas:ci .
+      - name: Known vulnerabilities in the image (high and critical)
+        run: |
+          docker run --rm -v trivy-cache:/root/.cache -v /var/run/docker.sock:/var/run/docker.sock:ro "$TRIVY" \
+            image --no-progress --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed flag-atlas:ci
+      - name: Software bill of materials (CycloneDX)
+        run: |
+          mkdir -p sbom
+          docker run --rm -v trivy-cache:/root/.cache -v /var/run/docker.sock:/var/run/docker.sock:ro -v "$PWD/sbom:/out" "$TRIVY" \
+            image --no-progress --format cyclonedx --output /out/flag-atlas.cdx.json flag-atlas:ci
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom/flag-atlas.cdx.json
+          retention-days: 30
+      - name: Run it as in production and wait for the health check
+        run: |
+          docker run -d --name flag-atlas --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges --memory 256m --cpus 0.5 -p 3000:3000 \
+            --mount type=tmpfs,destination=/state,tmpfs-mode=1777 flag-atlas:ci
+          for _ in $(seq 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' flag-atlas)" = healthy ] && break
+            sleep 2
+          done
+          docker inspect -f '{{.State.Health.Status}}' flag-atlas | grep -qx healthy
+          curl -fsS http://127.0.0.1:3000/ | grep -q '<title>Flag Atlas</title>'
+          curl -fsSI http://127.0.0.1:3000/ | grep -qi '^content-security-policy:'
