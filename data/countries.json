@@ -1,0 +1,989 @@
+{
+  "countries": [
+    {
+      "code": "AD",
+      "flag": "ad.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "AE",
+      "flag": "ae.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "AF",
+      "flag": "af.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "AG",
+      "flag": "ag.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "AL",
+      "flag": "al.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "AM",
+      "flag": "am.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "AO",
+      "flag": "ao.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "AR",
+      "flag": "ar.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "AT",
+      "flag": "at.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "AU",
+      "flag": "au.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "AZ",
+      "flag": "az.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "BA",
+      "flag": "ba.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "BB",
+      "flag": "bb.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "BD",
+      "flag": "bd.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "BE",
+      "flag": "be.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "BF",
+      "flag": "bf.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "BG",
+      "flag": "bg.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "BH",
+      "flag": "bh.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "BI",
+      "flag": "bi.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "BJ",
+      "flag": "bj.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "BN",
+      "flag": "bn.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "BO",
+      "flag": "bo.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "BR",
+      "flag": "br.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "BS",
+      "flag": "bs.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "BT",
+      "flag": "bt.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "BW",
+      "flag": "bw.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "BY",
+      "flag": "by.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "BZ",
+      "flag": "bz.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "CA",
+      "flag": "ca.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "CD",
+      "flag": "cd.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "CF",
+      "flag": "cf.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "CG",
+      "flag": "cg.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "CH",
+      "flag": "ch.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "CI",
+      "flag": "ci.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "CL",
+      "flag": "cl.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "CM",
+      "flag": "cm.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "CN",
+      "flag": "cn.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "CO",
+      "flag": "co.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "CR",
+      "flag": "cr.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "CU",
+      "flag": "cu.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "CV",
+      "flag": "cv.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "CY",
+      "flag": "cy.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "CZ",
+      "flag": "cz.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "DE",
+      "flag": "de.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "DJ",
+      "flag": "dj.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "DK",
+      "flag": "dk.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "DM",
+      "flag": "dm.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "DO",
+      "flag": "do.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "DZ",
+      "flag": "dz.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "EC",
+      "flag": "ec.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "EE",
+      "flag": "ee.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "EG",
+      "flag": "eg.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "ER",
+      "flag": "er.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "ES",
+      "flag": "es.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "ET",
+      "flag": "et.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "FI",
+      "flag": "fi.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "FJ",
+      "flag": "fj.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "FM",
+      "flag": "fm.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "FR",
+      "flag": "fr.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "GA",
+      "flag": "ga.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "GB",
+      "flag": "gb.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "GD",
+      "flag": "gd.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "GE",
+      "flag": "ge.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "GH",
+      "flag": "gh.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "GM",
+      "flag": "gm.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "GN",
+      "flag": "gn.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "GQ",
+      "flag": "gq.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "GR",
+      "flag": "gr.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "GT",
+      "flag": "gt.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "GW",
+      "flag": "gw.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "GY",
+      "flag": "gy.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "HN",
+      "flag": "hn.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "HR",
+      "flag": "hr.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "HT",
+      "flag": "ht.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "HU",
+      "flag": "hu.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "ID",
+      "flag": "id.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "IE",
+      "flag": "ie.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "IL",
+      "flag": "il.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "IN",
+      "flag": "in.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "IQ",
+      "flag": "iq.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "IR",
+      "flag": "ir.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "IS",
+      "flag": "is.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "IT",
+      "flag": "it.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "JM",
+      "flag": "jm.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "JO",
+      "flag": "jo.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "JP",
+      "flag": "jp.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "KE",
+      "flag": "ke.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "KG",
+      "flag": "kg.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "KH",
+      "flag": "kh.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "KI",
+      "flag": "ki.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "KM",
+      "flag": "km.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "KN",
+      "flag": "kn.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "KP",
+      "flag": "kp.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "KR",
+      "flag": "kr.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "KW",
+      "flag": "kw.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "KZ",
+      "flag": "kz.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "LA",
+      "flag": "la.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "LB",
+      "flag": "lb.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "LC",
+      "flag": "lc.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "LI",
+      "flag": "li.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "LK",
+      "flag": "lk.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "LR",
+      "flag": "lr.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "LS",
+      "flag": "ls.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "LT",
+      "flag": "lt.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "LU",
+      "flag": "lu.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "LV",
+      "flag": "lv.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "LY",
+      "flag": "ly.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "MA",
+      "flag": "ma.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "MC",
+      "flag": "mc.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "MD",
+      "flag": "md.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "ME",
+      "flag": "me.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "MG",
+      "flag": "mg.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "MH",
+      "flag": "mh.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "MK",
+      "flag": "mk.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "ML",
+      "flag": "ml.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "MM",
+      "flag": "mm.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "MN",
+      "flag": "mn.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "MR",
+      "flag": "mr.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "MT",
+      "flag": "mt.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "MU",
+      "flag": "mu.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "MV",
+      "flag": "mv.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "MW",
+      "flag": "mw.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "MX",
+      "flag": "mx.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "MY",
+      "flag": "my.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "MZ",
+      "flag": "mz.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "NA",
+      "flag": "na.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "NE",
+      "flag": "ne.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "NG",
+      "flag": "ng.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "NI",
+      "flag": "ni.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "NL",
+      "flag": "nl.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "NO",
+      "flag": "no.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "NP",
+      "flag": "np.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "NR",
+      "flag": "nr.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "NZ",
+      "flag": "nz.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "OM",
+      "flag": "om.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "PA",
+      "flag": "pa.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "PE",
+      "flag": "pe.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "PG",
+      "flag": "pg.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "PH",
+      "flag": "ph.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "PK",
+      "flag": "pk.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "PL",
+      "flag": "pl.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "PS",
+      "flag": "ps.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "PT",
+      "flag": "pt.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "PW",
+      "flag": "pw.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "PY",
+      "flag": "py.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "QA",
+      "flag": "qa.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "RO",
+      "flag": "ro.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "RS",
+      "flag": "rs.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "RU",
+      "flag": "ru.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "RW",
+      "flag": "rw.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "SA",
+      "flag": "sa.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "SB",
+      "flag": "sb.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "SC",
+      "flag": "sc.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "SD",
+      "flag": "sd.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "SE",
+      "flag": "se.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "SG",
+      "flag": "sg.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "SI",
+      "flag": "si.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "SK",
+      "flag": "sk.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "SL",
+      "flag": "sl.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "SM",
+      "flag": "sm.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "SN",
+      "flag": "sn.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "SO",
+      "flag": "so.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "SR",
+      "flag": "sr.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "SS",
+      "flag": "ss.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "ST",
+      "flag": "st.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "SV",
+      "flag": "sv.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "SY",
+      "flag": "sy.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "SZ",
+      "flag": "sz.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "TD",
+      "flag": "td.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "TG",
+      "flag": "tg.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "TH",
+      "flag": "th.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "TJ",
+      "flag": "tj.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "TL",
+      "flag": "tl.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "TM",
+      "flag": "tm.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "TN",
+      "flag": "tn.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "TO",
+      "flag": "to.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "TR",
+      "flag": "tr.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "TT",
+      "flag": "tt.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "TV",
+      "flag": "tv.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "TW",
+      "flag": "tw.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "TZ",
+      "flag": "tz.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "UA",
+      "flag": "ua.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "UG",
+      "flag": "ug.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "US",
+      "flag": "us.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "UY",
+      "flag": "uy.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "UZ",
+      "flag": "uz.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "VA",
+      "flag": "va.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "VC",
+      "flag": "vc.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "VE",
+      "flag": "ve.svg",
+      "continent": "americas"
+    },
+    {
+      "code": "VN",
+      "flag": "vn.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "VU",
+      "flag": "vu.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "WS",
+      "flag": "ws.svg",
+      "continent": "oceania"
+    },
+    {
+      "code": "XK",
+      "flag": "xk.svg",
+      "continent": "europe"
+    },
+    {
+      "code": "YE",
+      "flag": "ye.svg",
+      "continent": "asia"
+    },
+    {
+      "code": "ZA",
+      "flag": "za.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "ZM",
+      "flag": "zm.svg",
+      "continent": "africa"
+    },
+    {
+      "code": "ZW",
+      "flag": "zw.svg",
+      "continent": "africa"
+    }
+  ]
+}
