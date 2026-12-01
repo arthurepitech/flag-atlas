@@ -19,6 +19,10 @@ updates:
       default-days: 7
     schedule:
       interval: weekly
+    ignore:
+      # Production stays on the Node LTS line: majors are moved to by hand, after testing.
+      - dependency-name: node
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
