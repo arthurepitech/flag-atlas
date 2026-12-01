@@ -39,5 +39,9 @@ Reports are acknowledged within a few days. Please do not open a public issue fo
 - Secret scanning of the whole history (Gitleaks), static analysis (CodeQL, security queries).
 - Vulnerability scan of the built image and of the Dockerfile (Trivy), with a CycloneDX bill of
   materials kept as a build artifact. `npm audit` on runtime dependencies.
+- Images are signed with Sigstore (keyless) and carry a signed SBOM and a build provenance
+  attestation. The production server deploys an image only if its signature names this
+  repository's workflow on `main`, and it is never reachable from outside: it pulls.
+- Releases run in a `production` environment that only `main` can use.
 - GitHub Actions pinned by commit, read only token by default, credentials not kept after checkout.
 - Dependabot keeps npm packages, the base image and the actions up to date. Commits are signed.

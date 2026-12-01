@@ -12,9 +12,10 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }} # releases queue, never cut short
 
 env:
+  IMAGE: ghcr.io/arthurepitech/flag-atlas
   TRIVY: aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
   GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
   HADOLINT: hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
@@ -78,8 +79,6 @@ jobs:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
           persist-credentials: false
-      - name: Lint the deploy script
-        run: shellcheck deploy/deploy.sh
       - name: Lint the Dockerfile
         run: docker run --rm -i "$HADOLINT" < Dockerfile
       - name: Misconfigurations in the Dockerfile
@@ -112,3 +111,63 @@ jobs:
           docker inspect -f '{{.State.Health.Status}}' flag-atlas | grep -qx healthy
           curl -fsS http://127.0.0.1:3000/ | grep -q '<title>Flag Atlas</title>'
           curl -fsSI http://127.0.0.1:3000/ | grep -qi '^content-security-policy:'
+
+  release:
+    name: Publish the signed image
+    needs: [app, secrets, codeql, image]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # keyless signing: the certificate names this repository, workflow and branch
+      attestations: write # build provenance, verifiable with gh attestation verify
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v3.1.6
+      - name: Log in to the registry
+        run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push, under this commit's tag only
+        id: build
+        run: |
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:sha-$GITHUB_SHA" --load .
+          docker push --quiet "$IMAGE:sha-$GITHUB_SHA"
+          digest=$(docker buildx imagetools inspect "$IMAGE:sha-$GITHUB_SHA" --format '{{json .Manifest}}' | jq -r .digest)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Scan the pushed image (high and critical)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro "$TRIVY" \
+            image --no-progress --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "$IMAGE:sha-$GITHUB_SHA"
+      - name: Sign it, with a signed SBOM (Sigstore keyless)
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro -v "$PWD:/out" "$TRIVY" \
+            image --no-progress --format cyclonedx --output /out/sbom.cdx.json "$IMAGE:sha-$GITHUB_SHA"
+          cosign sign --yes "$IMAGE@$DIGEST"
+          cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$IMAGE@$DIGEST"
+      - name: Build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+      - name: Point main at it (the server deploys main)
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          docker tag "$IMAGE:sha-$GITHUB_SHA" "$IMAGE:main"
+          docker push --quiet "$IMAGE:main"
+          moved=$(docker buildx imagetools inspect "$IMAGE:main" --format '{{json .Manifest}}' | jq -r .digest)
+          [ "$moved" = "$DIGEST" ] || { echo "main points to $moved, not $DIGEST" >&2; exit 1; }

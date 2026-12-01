@@ -127,7 +127,7 @@ export function renderAbout(): void {
           <li>Server tests with <code>node:test</code>: rounds, timers and pauses with simulated clocks, grading, bot odds, AI seats and replies, persistence, security headers.</li>
           <li>Browser tests with Playwright: a full game against the bot, on desktop and mobile.</li>
           <li>Flood guards (5 games per minute per connection, 500 at most), strict Content Security Policy.</li>
-          <li>Every push: secret scanning, CodeQL, a vulnerability scan of the image and its bill of materials.</li>
+          <li>Every push: secret scanning, CodeQL, a vulnerability scan of the image and its bill of materials. On <code>main</code>, a signed image that the server deploys only after checking its signature.</li>
           <li>Runs as a non root, read only container with every capability dropped, behind a Cloudflare tunnel.</li>
         </ul>
       </section>

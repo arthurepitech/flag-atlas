@@ -136,7 +136,8 @@ is described in [SECURITY.md](SECURITY.md). Every push, and every week, the CI r
 | Tests | typecheck, unit, integration and browser tests, unused code, import cycles, `npm audit` |
 | Secrets | Gitleaks over the whole history |
 | CodeQL | static analysis of the TypeScript and of the workflows, security queries |
-| Image | ShellCheck, Hadolint, Trivy on the Dockerfile and on the built image, a CycloneDX SBOM, then the image started read only with every capability dropped until its health check passes |
+| Image | Hadolint, Trivy on the Dockerfile and on the built image, a CycloneDX SBOM, then the image started read only with every capability dropped until its health check passes |
+| Release (`main` only) | the image pushed, scanned again, signed with Sigstore (keyless), a signed SBOM and a build provenance attestation attached, and only then tagged `main` |
 
 Actions are pinned by commit and tools by image digest, the token is read only by default, and
 Dependabot keeps dependencies, the base image and the actions up to date.
@@ -168,11 +169,23 @@ A country can be disabled without being removed with `"enabled": false` in `coun
 
 ## Deployment
 
+Pushing to `main` is the whole deployment. Once every check passes, the release job publishes
+the image to the GitHub Container Registry, signs it and tags it `main`. The production server
+polls the registry and installs a new image only if its signature was made by this repository's
+workflow on `main`; it then waits for the health check and returns to the previous version if
+the new one is not healthy. Nothing can connect to the server: it only makes outgoing requests.
+
 In production the container runs as a non root user on a read only file system, with every
-capability dropped and bounded memory and CPU, behind Traefik and a Cloudflare tunnel: nothing
-listens on the host. `deploy/deploy.sh` builds the image, sends it
-over SSH, restarts the service and waits for its health check; if the new version is not healthy,
-the previous one comes back.
+capability dropped and bounded memory and CPU, behind a reverse proxy and an outbound tunnel.
+
+Anyone can check an image the same way:
+
+```bash
+cosign verify ghcr.io/arthurepitech/flag-atlas:main \
+  --certificate-identity https://github.com/arthurepitech/flag-atlas/.github/workflows/ci.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+gh attestation verify oci://ghcr.io/arthurepitech/flag-atlas:main --repo arthurepitech/flag-atlas
+```
 
 ## About
 
