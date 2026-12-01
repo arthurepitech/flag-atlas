@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5f0e4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Every flag in the world: play a friend, the computer or your own AI model, each in your own language.">
+  <meta property="og:title" content="Flag Atlas">
+  <meta property="og:description" content="A real time flag and map quiz for two: a friend, the computer, or your own AI model.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Flag Atlas">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Flag Atlas</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="appbar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+      <span>Flag <em>Atlas</em></span>
+    </a>
+    <nav aria-label="Site">
+      <a href="#about">How it's built</a>
+      <a href="https://github.com/arthurepitech/flag-atlas">Source</a>
+    </nav>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" role="status" hidden></div>
+  <div id="conn" role="alert" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

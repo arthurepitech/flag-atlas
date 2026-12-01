@@ -1,0 +1,92 @@
+/* Design tokens: an atlas on paper by day, a night chart in dark mode. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-italic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f5f0e4;
+  --paper-2: #ede5d3;
+  --card: #fffdf7;
+  --ink: #17202f;
+  --ink-2: #485266;
+  --ink-3: #7c8496;
+  --line: #e2d8c3;
+  --line-strong: #cfc2a6;
+  --accent: #c8412e;
+  --accent-hover: #b03623;
+  --accent-ink: #fffaf2;
+  --accent-soft: #f6ddd4;
+  --sea: #2c6a80;
+  --sea-soft: #d8e7eb;
+  --gold: #b8892a;
+  --good: #2e7a4d;
+  --good-soft: #dcefe1;
+  --bad: #b5392a;
+  --bad-soft: #f6dcd6;
+  --map-ocean: #d9e7ec;
+  --map-country: #fbf8ef;
+  --map-land: #e9e1ce;
+  --map-border: #a7a08f;
+  --map-hover: #f1cf74;
+  --map-sel: #2c6a80;
+  --right: #2e9a5c;
+  --p0: #2c6a80;
+  --p1: #c8412e;
+  --shadow-sm: 0 1px 2px rgb(40 30 10 / 7%);
+  --shadow: 0 1px 2px rgb(40 30 10 / 6%), 0 10px 30px -12px rgb(40 30 10 / 22%);
+  --shadow-lg: 0 2px 4px rgb(40 30 10 / 6%), 0 24px 60px -20px rgb(40 30 10 / 35%);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10141c;
+    --paper-2: #151b25;
+    --card: #19202b;
+    --ink: #ede7da;
+    --ink-2: #b9b3a6;
+    --ink-3: #8a877e;
+    --line: #283041;
+    --line-strong: #364054;
+    --accent: #ff7a5c;
+    --accent-hover: #ff8f75;
+    --accent-ink: #1a0e09;
+    --accent-soft: #3b231c;
+    --sea: #7cbcd1;
+    --sea-soft: #1d3039;
+    --gold: #e0b45a;
+    --good: #6fd197;
+    --good-soft: #173225;
+    --bad: #ff8a7a;
+    --bad-soft: #3d201b;
+    --map-ocean: #142430;
+    --map-country: #263040;
+    --map-land: #1f2733;
+    --map-border: #4d5a6e;
+    --map-hover: #b08a2e;
+    --map-sel: #7cbcd1;
+    --right: #49b57a;
+    --p0: #7cbcd1;
+    --p1: #ff7a5c;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -14px rgb(0 0 0 / 60%);
+    --shadow-lg: 0 2px 4px rgb(0 0 0 / 30%), 0 24px 60px -20px rgb(0 0 0 / 70%);
+    color-scheme: dark;
+  }
+}

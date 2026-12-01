@@ -1,0 +1,41 @@
+// Interface texts: the language bundle comes from /api/lang/<code> (data/languages/*.json).
+import type { LanguageBundle, LanguageInfo } from '../shared/protocol.ts';
+import { S } from './state.ts';
+import { prefs, savePrefs } from './storage.ts';
+
+type Vars = Record<string, string | number | null | undefined>;
+
+// t('waitingFor', { name }); with n = 1, the singular variant "<key>One" is used when it exists.
+export function t(key: string, vars?: Vars): string {
+  const ui = S.bundle.ui;
+  let text = (vars?.n === 1 && ui[`${key}One`]) || ui[key] || key;
+  if (vars) for (const [k, v] of Object.entries(vars)) text = text.split(`{${k}}`).join(String(v ?? ''));
+  return text;
+}
+
+export async function loadLanguages(): Promise<void> {
+  S.languages = await (await fetch('/api/languages')).json() as LanguageInfo[];
+}
+
+export async function setLanguage(code: string): Promise<void> {
+  const res = await fetch(`/api/lang/${encodeURIComponent(code)}`);
+  if (!res.ok) return;
+  S.bundle = await res.json() as LanguageBundle;
+  document.documentElement.lang = code;
+  document.title = t('appTitle');
+  savePrefs({ lang: code });
+}
+
+// Saved choice, then the browser's languages, then English.
+export function pickDefaultLanguage(): string {
+  const codes = S.languages.map((l) => l.code);
+  const saved = prefs().lang;
+  if (saved && codes.includes(saved)) return saved;
+  for (const l of navigator.languages ?? [navigator.language]) {
+    const short = String(l).slice(0, 2).toLowerCase();
+    if (codes.includes(short)) return short;
+  }
+  return codes.includes('en') ? 'en' : codes[0] ?? 'en';
+}
+
+export const langFlag = (code: string): string => S.languages.find((l) => l.code === code)?.flag ?? '🏳️';
