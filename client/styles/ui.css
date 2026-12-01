@@ -1,0 +1,138 @@
+/* Form components of client/ui/: radio groups, select, combobox, list popup, switch, tabs,
+   and the shared back button. One look for every control, in light and dark mode. */
+
+/* A field: the select's box and the combobox's input look like the text inputs. */
+.ui-field {
+  display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: var(--control);
+  padding: 0 14px; border-radius: var(--radius-control); border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font: 500 1rem/1.2 var(--sans); text-align: left;
+}
+.ui-chevron { color: var(--ink-3); transition: transform .15s; }
+
+/* ---- radio group: segmented control or chips ------------------------------------------- */
+.ui-choice { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.ui-choice__item {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: var(--target); padding: 0 var(--s4); border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
+  font: 600 .92rem/1.2 var(--sans); text-align: center; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.ui-choice__item:hover:not(:disabled) { border-color: var(--ink-3); }
+.ui-choice__item[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.ui-choice__text { display: grid; gap: 2px; }
+.ui-choice__text small { font-size: .78rem; font-weight: 500; color: var(--ink-3); }
+.ui-choice__lead { font-size: 1.05em; line-height: 1; }
+
+.ui-choice--segmented {
+  display: flex; flex-wrap: nowrap; gap: var(--s1);
+  padding: var(--s1); border-radius: 14px; background: var(--paper-2);
+}
+/* Items share the width but follow their text: "All (197)" gets more room than "10". */
+.ui-choice--segmented .ui-choice__item { flex: 1 1 auto; min-width: var(--target); padding: var(--s2) var(--s3); border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); }
+.ui-choice--segmented .ui-choice__item:hover:not(:disabled) { background: color-mix(in srgb, var(--card) 55%, transparent); color: var(--ink); }
+.ui-choice--segmented .ui-choice__item[aria-checked="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
+.ui-choice--segmented .ui-choice__item[aria-checked="true"] small { color: var(--ink-2); }
+.ui-choice--segmented .ui-choice__item .icon { color: var(--ink-3); }
+.ui-choice--segmented .ui-choice__item[aria-checked="true"] .icon { color: var(--accent); }
+
+@media (max-width: 480px) {
+  .ui-choice--segmented .ui-choice__item:has(> .icon) { flex-direction: column; gap: var(--s1); }
+}
+
+/* Not the host: the choice stays readable, nothing invites a click. */
+.ui-choice__item:disabled { cursor: not-allowed; }
+.ui-choice[aria-disabled="true"] .ui-choice__item:not([aria-checked="true"]) { opacity: .5; }
+.ui-choice--chips[aria-disabled="true"] .ui-choice__item[aria-checked="true"] { background: var(--ink-2); border-color: var(--ink-2); }
+
+/* ---- select (select-only combobox) ------------------------------------------------------- */
+.ui-select, .ui-combo { position: relative; }
+.ui-select__field { justify-content: space-between; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.ui-select__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-select__field:hover:not([aria-disabled="true"]) { border-color: var(--ink-3); }
+.ui-select__field:focus-visible, .ui-select__field[aria-expanded="true"] {
+  outline: none; border-color: var(--sea); background: var(--card); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sea) 18%, transparent);
+}
+.ui-select__field[aria-expanded="true"] .ui-chevron { transform: rotate(180deg); }
+.ui-select__field[aria-disabled="true"] { cursor: not-allowed; color: var(--ink-2); background: var(--paper-2); }
+.ui-select__field[aria-disabled="true"] .ui-chevron { opacity: .4; }
+
+/* ---- combobox (free text with suggestions) ---------------------------------------------- */
+.ui-combo input { padding-right: var(--s7); }
+.ui-combo__toggle {
+  position: absolute; top: 2px; right: 2px; display: grid; place-items: center;
+  width: var(--target); height: var(--target); border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+}
+.ui-combo__toggle:hover .ui-chevron { color: var(--ink); }
+.ui-combo__toggle[aria-expanded="true"] .ui-chevron { transform: rotate(180deg); }
+
+/* ---- the list that opens under a select or a combobox ----------------------------------- */
+.ui-popup {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px);
+  display: flex; flex-direction: column; max-height: 320px; padding: var(--s1);
+  border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); box-shadow: var(--shadow-lg);
+}
+.ui-popup.is-above { top: auto; bottom: calc(100% + 6px); }
+.ui-popup__title { display: none; }
+.ui-popup__list { position: relative; min-height: 0; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.ui-option {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  min-height: var(--target); padding: var(--s2) var(--s3); border-radius: 10px; color: var(--ink); cursor: pointer;
+}
+.ui-option[aria-selected="true"] { background: var(--paper-2); }
+.ui-option.is-current { font-weight: 650; }
+.ui-option .icon { color: var(--accent); }
+
+/* Phones: a sheet at the bottom of the screen, under the thumb. */
+.ui-backdrop { position: fixed; inset: 0; z-index: 29; background: rgb(10 12 18 / 38%); }
+.ui-popup.is-sheet {
+  position: fixed; inset: auto 0 0; top: auto; max-height: min(70dvh, 520px);
+  padding: var(--s2) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));
+  border-width: 1px 0 0; border-radius: 20px 20px 0 0; animation: sheet-up .2s ease-out;
+}
+.ui-popup.is-sheet .ui-popup__title {
+  display: block; margin: 0; padding: var(--s3) var(--s3) var(--s2); color: var(--ink-2);
+  font: 600 1.05rem/1.2 var(--display);
+}
+.ui-popup.is-sheet .ui-option { min-height: 52px; }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+
+/* ---- switch ------------------------------------------------------------------------------ */
+.ui-switch { position: relative; display: flex; align-items: center; gap: var(--s3); min-height: var(--target); color: var(--ink); font-size: .94rem; cursor: pointer; }
+.ui-switch__input { position: absolute; z-index: 1; left: 0; top: 50%; width: 44px; height: 26px; margin: -13px 0 0; opacity: 0; cursor: pointer; }
+.ui-switch__track {
+  position: relative; flex: none; width: 44px; height: 26px; border-radius: 999px;
+  background: var(--line-strong); transition: background .15s;
+}
+.ui-switch__track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--card); box-shadow: 0 1px 3px rgb(0 0 0 / 25%); transition: transform .15s;
+}
+.ui-switch__input:checked + .ui-switch__track { background: var(--accent); }
+.ui-switch__input:checked + .ui-switch__track::after { transform: translateX(18px); }
+.ui-switch__input:focus-visible + .ui-switch__track { outline: 3px solid color-mix(in srgb, var(--sea) 70%, transparent); outline-offset: 2px; }
+.ui-switch__input:disabled, .ui-switch__input:disabled ~ * { cursor: not-allowed; }
+.ui-switch__input:disabled + .ui-switch__track { opacity: .5; }
+
+/* ---- tabs (the lobby's opponent picker) -------------------------------------------------- */
+.ui-tabs { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--s1); padding: var(--s1); border-radius: 14px; background: var(--paper-2); }
+.ui-tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: var(--target);
+  padding: var(--s1) var(--s2); border: 0; border-radius: 10px; background: transparent; color: var(--ink-2);
+  font: 600 .88rem/1.15 var(--sans); text-align: center; cursor: pointer;
+}
+.ui-tab:hover { color: var(--ink); }
+.ui-tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
+@media (max-width: 480px) {
+  .ui-tab .icon { display: none; }
+}
+
+/* ---- the back row of the secondary pages ------------------------------------------------ */
+/* First in the page, at the left edge of the content column: the same place on every page. */
+.back-row { display: flex; margin: 0 0 var(--s5); }
+.back-btn { position: relative; min-height: var(--target); padding: 0 var(--s4) 0 var(--s3); }
+.back-btn .icon { width: 20px; height: 20px; }
+@media (max-width: 359px) {
+  .back-btn { width: var(--target); padding: 0; }
+  .back-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

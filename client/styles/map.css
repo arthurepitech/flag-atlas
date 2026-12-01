@@ -1,0 +1,38 @@
+/* Interactive world map: countries, hover and selection, magnifier, zoom buttons. */
+.map-host { position: relative; display: grid; min-height: 0; }
+.map-host > .muted { align-self: center; }
+.map-wrap {
+  position: relative; overflow: hidden; height: 100%; min-height: 240px; border-radius: var(--radius); border: 1px solid var(--line-strong);
+  background: var(--map-ocean); box-shadow: var(--shadow);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+.loupe .map { position: static; }
+.map-wrap.panning .map { cursor: grabbing; }
+.map-wrap.locked .map { cursor: default; }
+.map .ocean { fill: var(--map-ocean); }
+.map .land path { fill: var(--map-land); stroke: var(--map-border); stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.map .countries path { fill: var(--map-country); stroke: var(--map-border); stroke-width: .6px; vector-effect: non-scaling-stroke; transition: fill .12s; }
+.map .markers .dot { fill: var(--map-country); stroke: var(--map-border); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.map .markers .hit { fill: transparent; }
+/* A region game: the other countries stay on the map (and can be picked), but step back. */
+.map .countries path.out, .map .markers .dot.out { fill: var(--map-out); stroke: var(--map-out-border); }
+.map .hover { fill: var(--map-hover) !important; }
+.map .sel { fill: var(--map-sel) !important; }
+.map .right { fill: var(--right) !important; }
+.map .wrong { fill: var(--bad) !important; }
+
+.loupe {
+  position: absolute; z-index: 3; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
+  pointer-events: none; background: var(--map-ocean);
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--map-border), 0 12px 30px rgb(0 0 0 / 30%);
+}
+.loupe svg { width: 100%; height: 100%; display: block; }
+.loupe .loupe-cursor { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.map-tip { position: absolute; z-index: 3; left: 0; top: 0; width: 150px; text-align: center; pointer-events: none; background: var(--ink); color: var(--paper); font-weight: 700; font-size: .85rem; padding: 4px 8px; border-radius: 8px; }
+.map-zoom { position: absolute; z-index: 2; right: var(--s3); top: var(--s3); display: grid; gap: var(--s2); }
+.map-zoom button {
+  display: grid; place-items: center; width: var(--target); height: var(--target); border-radius: var(--radius-control);
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm);
+}
+.map-zoom button:hover { border-color: var(--line-strong); }

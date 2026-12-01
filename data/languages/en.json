@@ -1,0 +1,933 @@
+{
+  "code": "en",
+  "name": "English",
+  "flag": "🇬🇧",
+  "ui": {
+    "appTitle": "Flag Atlas",
+    "tagline": "Every flag in the world. Play friends, the computer and AI models, up to 16 at once.",
+    "yourName": "Your name",
+    "namePlaceholder": "e.g. Alex",
+    "yourLanguage": "Your language",
+    "createGame": "Create a game",
+    "or": "or",
+    "roomCode": "Game code",
+    "joinGame": "Join",
+    "defaultName": "Player",
+    "error.roomNotFound": "Game not found. Check the code.",
+    "error.roomFull": "This game is already full.",
+    "error.seatsFull": "No seat left: {n} at most.",
+    "error.aiTaken": "This model is already in the game.",
+    "error.badName": "Use letters, digits, spaces and . _ ' - only, 20 at most.",
+    "kicked": "The host removed you from the game.",
+    "error.gameInProgress": "This game is running and both players are connected.",
+    "error.needPlayers": "Two players are needed to start.",
+    "error.noCountries": "No flags for this selection.",
+    "error.generic": "Something went wrong.",
+    "lobbyTitle": "Lobby",
+    "shareHint": "Send this code or link to your friend:",
+    "shareLink": "Share link",
+    "copied": "Link copied!",
+    "players": "Players",
+    "waitingForPlayer": "Waiting for a second player…",
+    "host": "host",
+    "you": "you",
+    "region": "Region",
+    "count": "Number of flags",
+    "allFlags": "All ({n})",
+    "startGame": "Start game",
+    "waitingHost": "Waiting for {name} to start…",
+    "progress": "Flag {i} / {total}",
+    "remaining": "{n} left",
+    "typeAnswer": "Country name…",
+    "submit": "Submit",
+    "pass": "Skip",
+    "stop": "Stop",
+    "confirmStop": "Stop the game and see the results?",
+    "waitingFor": "Waiting for {name}…",
+    "answered": "answered",
+    "thinking": "thinking…",
+    "offline": "offline",
+    "reconnecting": "Reconnecting…",
+    "results": "Results",
+    "stoppedBy": "Game stopped by {name}",
+    "finished": "Game over!",
+    "noAnswers": "No answers given.",
+    "playAgain": "New game",
+    "leave": "Leave",
+    "onlyMistakes": "Mistakes only",
+    "showAll": "Show all",
+    "winner": "{name} wins!",
+    "tie": "It's a tie!",
+    "passed": "skipped",
+    "noAnswer": "no answer",
+    "answersCount": "{n} flags",
+    "connecting": "Connecting to the server…",
+    "offlineServer": "Server unreachable",
+    "timer": "Timer per flag",
+    "timerOff": "No timer",
+    "feedback": "Answers shown",
+    "feedbackEnd": "At the end of the game",
+    "feedbackLive": "After each answer",
+    "timeUp": "Time is up!",
+    "fbCorrect": "Correct!",
+    "fbWrong": "Wrong: it was {name}",
+    "fbTimeout": "Time is up: it was {name}",
+    "fbPassed": "It was {name}",
+    "timedOut": "time is up",
+    "resumeHint": "To resume a running game, enter its code and the same name.",
+    "gameCode": "Game {code}",
+    "answerSent": "Answer sent ✓",
+    "kindTypo": "typo",
+    "kindSpelling": "spelling mistake",
+    "kindOther": "another country",
+    "fbTypo": "Correct! (small typo)",
+    "fbSpelling": "Almost! Spelling mistake: it was {name}",
+    "fbOther": "No, that’s {other}. It was {name}",
+    "kindOtherNamed": "another country: {name}",
+    "paused": "⏸ Paused: {names} lost the connection. The game resumes automatically when they are back.",
+    "resuming": "Reconnecting to game {code}…",
+    "backHome": "Back to home",
+    "replaced": "Game opened elsewhere (another tab or device). Tap here to continue here",
+    "mode": "Game mode",
+    "modeFlagsHint": "Name the country of the flag",
+    "modeMapHint": "Find the country on the map",
+    "mapHints": "Country name on hover",
+    "whereIs": "Where is…",
+    "pickFirst": "Tap a country on the map",
+    "confirmPick": "Confirm",
+    "confirmPickNamed": "Confirm: {name}",
+    "fbMapOther": "No, that’s {other}. {name} is {km} km away",
+    "kmAway": "{km} km",
+    "mapHelpTouch": "Drag to move · two fingers to zoom · long-press for the magnifier",
+    "mapHelpMouse": "Scroll to zoom · drag to move · click to choose · Enter to confirm · Esc to skip",
+    "mapError": "Could not load the map.",
+    "progressMap": "Country {i} / {total}",
+    "replayMistakes": "Replay mistakes ({n})",
+    "replayBadge": "Mistakes review",
+    "error.noMistakes": "No mistakes to replay 🎉",
+    "history": "Recent games",
+    "clearHistory": "Clear",
+    "won": "Won",
+    "lost": "Lost",
+    "tieShort": "Tie",
+    "error.opponentOffline": "Your opponent is offline: wait for them to come back.",
+    "error.tooMany": "Too many games created, try again in a minute.",
+    "answersCountOne": "{n} flag",
+    "legendRight": "Right answer",
+    "stats": "My stats",
+    "statsEyebrow": "{n} games played",
+    "statsEyebrowOne": "1 game played",
+    "back": "Back",
+    "backShortcut": "Back (Esc)",
+    "statsGames": "Games",
+    "statsAccuracy": "Accuracy",
+    "statsTrend": "Progress (recent games)",
+    "statsByContinent": "By continent",
+    "statsMostMissed": "Most missed countries",
+    "statsEmpty": "Play a game to see your stats.",
+    "missedTimes": "missed {n} of {total}",
+    "modeShortMap": "Map",
+    "modeShortFlags": "Flags",
+    "confirmClearHistory": "Clear history and stats?",
+    "howToPlay": "How to play?",
+    "rules1": "Create a game, private with its code or link, or public on this page. Add friends, bots and AI models: everyone plays in their own language.",
+    "rules2": "Flags mode: type the country name. Accents don’t matter, small typos are accepted.",
+    "rules3": "Map mode: tap the country on the map (zoom, magnifier on hover or long-press).",
+    "rules4": "Everyone sees the same flag at the same time; the next one comes when all have answered or time is up.",
+    "rules5": "Results at the end (or after each answer, depending on the setting). You can stop anytime and replay your mistakes.",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "flagAlt": "Flag to guess",
+    "flagOf": "Flag: {name}",
+    "right": "right",
+    "wrong": "wrong",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Whole world",
+    "shareScore": "Share score",
+    "copiedScore": "Score copied!",
+    "homeEyebrow": "{n} countries · {langs} languages · real time",
+    "playTitle": "Start playing",
+    "playHint": "Create a game, then invite a friend or choose an opponent.",
+    "opponent": "Opponent",
+    "opponentFriend": "A friend",
+    "opponentBot": "The computer",
+    "opponentAi": "Your AI models",
+    "levelNovice": "Novice",
+    "levelCasual": "Casual",
+    "levelExpert": "Expert",
+    "levelAtlas": "Atlas",
+    "botNovice": "Knows the famous flags, hesitates on the rest.",
+    "botCasual": "A good traveller: most of Europe and the Americas.",
+    "botExpert": "Rarely wrong, and quick about it.",
+    "botAtlas": "Knows them all, even Tuvalu. Good luck.",
+    "remove": "Remove",
+    "botBadge": "computer · {level}",
+    "aiBadge": "AI model",
+    "aiProvider": "Provider",
+    "aiKey": "API key",
+    "aiKeyHelp": "Your key stays in this browser: it goes straight to {provider}, never to our server.",
+    "aiRemember": "Remember it on this device",
+    "aiLoadModels": "Load my models",
+    "aiModel": "Model",
+    "aiGetKey": "Get a key",
+    "aiNeedKey": "Enter your API key first.",
+    "aiNoModels": "No compatible model found for this key.",
+    "aiModelsUnavailable": "The model list could not be loaded: type the model's name instead.",
+    "aiNoKey": "The AI model has no key in this tab: it skips this round.",
+    "aiBadKey": "key refused",
+    "aiUnknownModel": "unknown model",
+    "aiRateLimit": "too many requests",
+    "aiTooSlow": "too slow, it skips",
+    "aiUnreachable": "no answer, it skips",
+    "aboutLink": "How it's built",
+    "aboutTeaser": "The architecture and the decisions behind the game.",
+    "settingsTitle": "Game settings",
+    "settingsByHost": "Chosen by {name}",
+    "flagsToday": "A few of the {n} flags",
+    "siteNav": "Site",
+    "githubLabel": "Source code on GitHub (opens in a new tab)",
+    "githubTitle": "Source code on GitHub",
+    "linkedinLabel": "The author on LinkedIn (opens in a new tab)",
+    "linkedinTitle": "The author on LinkedIn",
+    "passShortcut": "Skip (Esc)",
+    "secondsShort": "{n} s",
+    "error.reload": "Error: reload the page.",
+    "about.titleStart": "A real time game,",
+    "about.titleEnd": "refereed by the server",
+    "about.lede": "Flag Atlas is a quiz for 2 to 16 players: the same flag on every screen, each player in their own language, answers graded the way a teacher would. Here is how it works, from the WebSocket to the map.",
+    "about.metricCountries": "countries, flags and map shapes",
+    "about.metricLanguages": "languages, each player their own",
+    "about.metricLevels": "computer levels, from Pip to Atlas",
+    "about.metricDependencies": "runtime dependency (ws), no framework",
+    "about.archTitle": "Architecture",
+    "about.archIntro": "Both sides are strict TypeScript and share one file: {file} describes every message in both directions, so a change is checked on the server and in the browser at once.",
+    "about.archBrowser": "Browser",
+    "about.archScreens": "Screens and router",
+    "about.archScreensText": "Each screen builds once, then patches itself: the phone keyboard stays open between flags.",
+    "about.archConnection": "Connection",
+    "about.archConnectionText": "Heartbeat, reconnection with backoff, queued actions, resume after a reload.",
+    "about.archAiDriver": "AI driver",
+    "about.archAiDriverText": "Asks the player's own model, with their key, straight from the browser.",
+    "about.archServer": "Server (Node)",
+    "about.archRooms": "Room manager",
+    "about.archRoomsText": "Lobby, the live list of public games, synchronized rounds for 2 to 16 seats, the clock, pause and resume. Every incoming field is checked.",
+    "about.archGrading": "Grading and matching",
+    "about.archGradingText": "Normalization, edit distance, other countries' names.",
+    "about.archBot": "Bot",
+    "about.archBotText": "Pure decisions, scheduled per round.",
+    "about.archView": "View and persistence",
+    "about.archViewText": "What each player may see; rooms saved to disk.",
+    "about.archFiles": "files",
+    "about.archData": "Data",
+    "about.archLibrary": "Library",
+    "about.archLibraryText": "{n} countries, SVG flags, one JSON file per language with accepted aliases.",
+    "about.archMap": "World map",
+    "about.archMapText": "Natural Earth shapes projected once at build time, served as SVG paths.",
+    "about.fairTitle": "Fair by design",
+    "about.fairReferee": "The server is the referee. Answers stay on it until the results; in the “{mode}” mode, each player only learns their own result.",
+    "about.fairFlags": "Flags are served through opaque addresses like {url}: the file name {file} would give the answer away. Only the current and the next flag can be loaded.",
+    "about.phonesTitle": "Built for phones",
+    "about.phonesText": "A player who drops for more than two seconds pauses the game, with the time left kept. The seat can be taken back from another device with the code and the same name. Games are saved to disk and survive a restart or a deployment. The game installs on the home screen.",
+    "about.gradingTitle": "Graded like a teacher would",
+    "about.gradingIntro": "Each answer is normalized (case, accents, articles, {sz} and {ss}, umlauts typed as {ue}), then compared with every accepted name using an edit distance whose tolerance grows with the length of the name.",
+    "about.gradesTyped": "Typed (answer: Slovakia)",
+    "about.gradesKind": "Kind",
+    "about.gradesCounts": "Counts",
+    "about.gradesWhy": "Why",
+    "about.gradeExactTyped": "slovakia, SLOVAKIA",
+    "about.kindExact": "exact",
+    "about.gradeExactWhy": "Case, accents, hyphens and articles never count.",
+    "about.gradeTypoTyped": "slovkia",
+    "about.gradeTypoWhy": "One letter off on a name of 5 letters or more, two from 10.",
+    "about.gradeSpellingTyped": "slovaquia",
+    "about.gradeSpellingWhy": "Close, but too many letters off to be a slip.",
+    "about.gradeOtherTyped": "Slovenia",
+    "about.gradeOtherWhy": "The name of another country: the results say which one.",
+    "about.gradeNeighbourTyped": "Niger for Nigeria",
+    "about.gradeNeighbourWhy": "Close countries are never mixed up, whatever the distance.",
+    "about.botTitle": "A computer opponent with a personality",
+    "about.botText": "Four levels, each with its own odds of knowing a flag, by difficulty, and as many bots as you like, each on its own clock. A bot hesitates longer on hard flags, confuses the ones that really look alike (Chad and Romania, Indonesia and Monaco), makes the odd typo, and on the map clicks next door.",
+    "about.levelsBot": "Bot",
+    "about.levelsLevel": "Level",
+    "about.levelsEasy": "Famous flags",
+    "about.levelsMedium": "Others",
+    "about.levelsHard": "Tiny states",
+    "about.aiTitle": "Your own AI model, your own key",
+    "about.aiText": "One seat per model, from any of the providers below, each with its own key kept in this browser. Every round the browser sends the flag as an image to every model at once, and the answers go back to the game like players’. A model that fails or is too slow passes that flag without holding the others up.",
+    "about.aiKeyFlow": "Key: this browser → provider",
+    "about.aiServerFlow": "Our server: the model's name and its answers, never the key",
+    "about.qualityTitle": "Quality",
+    "about.qualityTypes": "Strict TypeScript on both sides, one shared protocol file.",
+    "about.qualityServerTests": "Server tests with {lib}: rounds, timers and pauses with simulated clocks, grading, bot odds, AI seats and replies, persistence, security headers.",
+    "about.qualityBrowserTests": "Browser tests with Playwright: a full game against the bot, on desktop and mobile.",
+    "about.qualityLimits": "Flood guards (5 games per minute per connection, 500 at most), strict Content Security Policy.",
+    "about.qualityCi": "Every push: secret scanning, CodeQL, a vulnerability scan of the image and its bill of materials. On {branch}, a signed image that the server deploys only after checking its signature.",
+    "about.qualityRuntime": "Runs as a non root, read only container with every capability dropped, behind a Cloudflare tunnel.",
+    "about.play": "Play",
+    "about.readCode": "Read the code",
+    "about.credit": "Designed and built by {name}.",
+    "seatsCount": "{n} of {max} seats",
+    "addPlayers": "Add players",
+    "humanBadge": "person",
+    "removeNamed": "Remove {name}",
+    "botsHint": "Each click adds one: as many as you like, several of a level too.",
+    "aiKeys": "Your API keys, kept in this browser",
+    "keyNone": "no key",
+    "keySet": "key set",
+    "keyRefused": "key refused",
+    "aiNeedKeyFor": "Enter a key for {provider} first.",
+    "aiAdd": "Add {name}",
+    "shareHintPublic": "Listed on the home page: anyone can join. You can also send the code or the link:",
+    "visibilityLabel": "Who can join",
+    "visibilityPrivate": "Private",
+    "visibilityPrivateHint": "With the code or the link",
+    "visibilityPublic": "Public",
+    "visibilityPublicHint": "Listed on the home page",
+    "publicGames": "Public games",
+    "publicEmpty": "No public game right now. Create one and make it public.",
+    "publicHost": "{name}'s game",
+    "publicPlayers": "{n} of {max} players",
+    "publicPlayersOne": "1 of {max} players",
+    "publicJoin": "Join {name}",
+    "ranking": "Ranking",
+    "rankShort": "Rank {rank}",
+    "rankOf": "Rank {rank} of {n}",
+    "waitingForMany": "Waiting for {n} players…"
+  },
+  "continents": {
+    "all": "Whole world",
+    "africa": "Africa",
+    "americas": "Americas",
+    "asia": "Asia",
+    "europe": "Europe",
+    "oceania": "Oceania"
+  },
+  "countries": {
+    "AD": [
+      "Andorra"
+    ],
+    "AE": [
+      "United Arab Emirates",
+      "UAE",
+      "Emirates"
+    ],
+    "AF": [
+      "Afghanistan"
+    ],
+    "AG": [
+      "Antigua & Barbuda"
+    ],
+    "AL": [
+      "Albania"
+    ],
+    "AM": [
+      "Armenia"
+    ],
+    "AO": [
+      "Angola"
+    ],
+    "AR": [
+      "Argentina"
+    ],
+    "AT": [
+      "Austria"
+    ],
+    "AU": [
+      "Australia"
+    ],
+    "AZ": [
+      "Azerbaijan"
+    ],
+    "BA": [
+      "Bosnia and Herzegovina",
+      "Bosnia",
+      "Bosnia & Herzegovina"
+    ],
+    "BB": [
+      "Barbados"
+    ],
+    "BD": [
+      "Bangladesh"
+    ],
+    "BE": [
+      "Belgium"
+    ],
+    "BF": [
+      "Burkina Faso"
+    ],
+    "BG": [
+      "Bulgaria"
+    ],
+    "BH": [
+      "Bahrain"
+    ],
+    "BI": [
+      "Burundi"
+    ],
+    "BJ": [
+      "Benin"
+    ],
+    "BN": [
+      "Brunei"
+    ],
+    "BO": [
+      "Bolivia"
+    ],
+    "BR": [
+      "Brazil"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "BT": [
+      "Bhutan"
+    ],
+    "BW": [
+      "Botswana"
+    ],
+    "BY": [
+      "Belarus"
+    ],
+    "BZ": [
+      "Belize"
+    ],
+    "CA": [
+      "Canada"
+    ],
+    "CD": [
+      "Democratic Republic of the Congo",
+      "DR Congo",
+      "DRC",
+      "Congo-Kinshasa",
+      "Congo - Kinshasa"
+    ],
+    "CF": [
+      "Central African Republic"
+    ],
+    "CG": [
+      "Republic of the Congo",
+      "Congo",
+      "Congo-Brazzaville",
+      "Congo - Brazzaville"
+    ],
+    "CH": [
+      "Switzerland"
+    ],
+    "CI": [
+      "Côte d'Ivoire",
+      "Ivory Coast"
+    ],
+    "CL": [
+      "Chile"
+    ],
+    "CM": [
+      "Cameroon"
+    ],
+    "CN": [
+      "China"
+    ],
+    "CO": [
+      "Colombia"
+    ],
+    "CR": [
+      "Costa Rica"
+    ],
+    "CU": [
+      "Cuba"
+    ],
+    "CV": [
+      "Cape Verde",
+      "Cabo Verde"
+    ],
+    "CY": [
+      "Cyprus"
+    ],
+    "CZ": [
+      "Czechia",
+      "Czech Republic"
+    ],
+    "DE": [
+      "Germany"
+    ],
+    "DJ": [
+      "Djibouti"
+    ],
+    "DK": [
+      "Denmark"
+    ],
+    "DM": [
+      "Dominica"
+    ],
+    "DO": [
+      "Dominican Republic"
+    ],
+    "DZ": [
+      "Algeria"
+    ],
+    "EC": [
+      "Ecuador"
+    ],
+    "EE": [
+      "Estonia"
+    ],
+    "EG": [
+      "Egypt"
+    ],
+    "ER": [
+      "Eritrea"
+    ],
+    "ES": [
+      "Spain"
+    ],
+    "ET": [
+      "Ethiopia"
+    ],
+    "FI": [
+      "Finland"
+    ],
+    "FJ": [
+      "Fiji"
+    ],
+    "FM": [
+      "Micronesia",
+      "Federated States of Micronesia"
+    ],
+    "FR": [
+      "France"
+    ],
+    "GA": [
+      "Gabon"
+    ],
+    "GB": [
+      "United Kingdom",
+      "Great Britain",
+      "UK",
+      "Britain"
+    ],
+    "GD": [
+      "Grenada"
+    ],
+    "GE": [
+      "Georgia"
+    ],
+    "GH": [
+      "Ghana"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "GN": [
+      "Guinea"
+    ],
+    "GQ": [
+      "Equatorial Guinea"
+    ],
+    "GR": [
+      "Greece"
+    ],
+    "GT": [
+      "Guatemala"
+    ],
+    "GW": [
+      "Guinea-Bissau"
+    ],
+    "GY": [
+      "Guyana"
+    ],
+    "HN": [
+      "Honduras"
+    ],
+    "HR": [
+      "Croatia"
+    ],
+    "HT": [
+      "Haiti"
+    ],
+    "HU": [
+      "Hungary"
+    ],
+    "ID": [
+      "Indonesia"
+    ],
+    "IE": [
+      "Ireland"
+    ],
+    "IL": [
+      "Israel"
+    ],
+    "IN": [
+      "India"
+    ],
+    "IQ": [
+      "Iraq"
+    ],
+    "IR": [
+      "Iran"
+    ],
+    "IS": [
+      "Iceland"
+    ],
+    "IT": [
+      "Italy"
+    ],
+    "JM": [
+      "Jamaica"
+    ],
+    "JO": [
+      "Jordan"
+    ],
+    "JP": [
+      "Japan"
+    ],
+    "KE": [
+      "Kenya"
+    ],
+    "KG": [
+      "Kyrgyzstan"
+    ],
+    "KH": [
+      "Cambodia"
+    ],
+    "KI": [
+      "Kiribati"
+    ],
+    "KM": [
+      "Comoros"
+    ],
+    "KN": [
+      "St. Kitts & Nevis"
+    ],
+    "KP": [
+      "North Korea"
+    ],
+    "KR": [
+      "South Korea",
+      "Korea"
+    ],
+    "KW": [
+      "Kuwait"
+    ],
+    "KZ": [
+      "Kazakhstan"
+    ],
+    "LA": [
+      "Laos"
+    ],
+    "LB": [
+      "Lebanon"
+    ],
+    "LC": [
+      "St. Lucia"
+    ],
+    "LI": [
+      "Liechtenstein"
+    ],
+    "LK": [
+      "Sri Lanka"
+    ],
+    "LR": [
+      "Liberia"
+    ],
+    "LS": [
+      "Lesotho"
+    ],
+    "LT": [
+      "Lithuania"
+    ],
+    "LU": [
+      "Luxembourg"
+    ],
+    "LV": [
+      "Latvia"
+    ],
+    "LY": [
+      "Libya"
+    ],
+    "MA": [
+      "Morocco"
+    ],
+    "MC": [
+      "Monaco"
+    ],
+    "MD": [
+      "Moldova"
+    ],
+    "ME": [
+      "Montenegro"
+    ],
+    "MG": [
+      "Madagascar"
+    ],
+    "MH": [
+      "Marshall Islands"
+    ],
+    "MK": [
+      "North Macedonia",
+      "Macedonia"
+    ],
+    "ML": [
+      "Mali"
+    ],
+    "MM": [
+      "Myanmar",
+      "Burma",
+      "Myanmar (Burma)"
+    ],
+    "MN": [
+      "Mongolia"
+    ],
+    "MR": [
+      "Mauritania"
+    ],
+    "MT": [
+      "Malta"
+    ],
+    "MU": [
+      "Mauritius"
+    ],
+    "MV": [
+      "Maldives"
+    ],
+    "MW": [
+      "Malawi"
+    ],
+    "MX": [
+      "Mexico"
+    ],
+    "MY": [
+      "Malaysia"
+    ],
+    "MZ": [
+      "Mozambique"
+    ],
+    "NA": [
+      "Namibia"
+    ],
+    "NE": [
+      "Niger"
+    ],
+    "NG": [
+      "Nigeria"
+    ],
+    "NI": [
+      "Nicaragua"
+    ],
+    "NL": [
+      "Netherlands",
+      "Holland"
+    ],
+    "NO": [
+      "Norway"
+    ],
+    "NP": [
+      "Nepal"
+    ],
+    "NR": [
+      "Nauru"
+    ],
+    "NZ": [
+      "New Zealand"
+    ],
+    "OM": [
+      "Oman"
+    ],
+    "PA": [
+      "Panama"
+    ],
+    "PE": [
+      "Peru"
+    ],
+    "PG": [
+      "Papua New Guinea"
+    ],
+    "PH": [
+      "Philippines"
+    ],
+    "PK": [
+      "Pakistan"
+    ],
+    "PL": [
+      "Poland"
+    ],
+    "PS": [
+      "Palestine",
+      "State of Palestine",
+      "Palestinian Territories"
+    ],
+    "PT": [
+      "Portugal"
+    ],
+    "PW": [
+      "Palau"
+    ],
+    "PY": [
+      "Paraguay"
+    ],
+    "QA": [
+      "Qatar"
+    ],
+    "RO": [
+      "Romania"
+    ],
+    "RS": [
+      "Serbia"
+    ],
+    "RU": [
+      "Russia"
+    ],
+    "RW": [
+      "Rwanda"
+    ],
+    "SA": [
+      "Saudi Arabia"
+    ],
+    "SB": [
+      "Solomon Islands"
+    ],
+    "SC": [
+      "Seychelles"
+    ],
+    "SD": [
+      "Sudan"
+    ],
+    "SE": [
+      "Sweden"
+    ],
+    "SG": [
+      "Singapore"
+    ],
+    "SI": [
+      "Slovenia"
+    ],
+    "SK": [
+      "Slovakia"
+    ],
+    "SL": [
+      "Sierra Leone"
+    ],
+    "SM": [
+      "San Marino"
+    ],
+    "SN": [
+      "Senegal"
+    ],
+    "SO": [
+      "Somalia"
+    ],
+    "SR": [
+      "Suriname"
+    ],
+    "SS": [
+      "South Sudan"
+    ],
+    "ST": [
+      "São Tomé & Príncipe"
+    ],
+    "SV": [
+      "El Salvador"
+    ],
+    "SY": [
+      "Syria"
+    ],
+    "SZ": [
+      "Eswatini",
+      "Swaziland"
+    ],
+    "TD": [
+      "Chad"
+    ],
+    "TG": [
+      "Togo"
+    ],
+    "TH": [
+      "Thailand"
+    ],
+    "TJ": [
+      "Tajikistan"
+    ],
+    "TL": [
+      "Timor-Leste",
+      "East Timor"
+    ],
+    "TM": [
+      "Turkmenistan"
+    ],
+    "TN": [
+      "Tunisia"
+    ],
+    "TO": [
+      "Tonga"
+    ],
+    "TR": [
+      "Turkey",
+      "Türkiye"
+    ],
+    "TT": [
+      "Trinidad & Tobago"
+    ],
+    "TV": [
+      "Tuvalu"
+    ],
+    "TW": [
+      "Taiwan"
+    ],
+    "TZ": [
+      "Tanzania"
+    ],
+    "UA": [
+      "Ukraine"
+    ],
+    "UG": [
+      "Uganda"
+    ],
+    "US": [
+      "United States",
+      "USA",
+      "America",
+      "United States of America",
+      "US"
+    ],
+    "UY": [
+      "Uruguay"
+    ],
+    "UZ": [
+      "Uzbekistan"
+    ],
+    "VA": [
+      "Vatican City",
+      "Vatican",
+      "Holy See"
+    ],
+    "VC": [
+      "St. Vincent & Grenadines"
+    ],
+    "VE": [
+      "Venezuela"
+    ],
+    "VN": [
+      "Vietnam"
+    ],
+    "VU": [
+      "Vanuatu"
+    ],
+    "WS": [
+      "Samoa"
+    ],
+    "XK": [
+      "Kosovo"
+    ],
+    "YE": [
+      "Yemen"
+    ],
+    "ZA": [
+      "South Africa"
+    ],
+    "ZM": [
+      "Zambia"
+    ],
+    "ZW": [
+      "Zimbabwe"
+    ]
+  }
+}

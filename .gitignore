@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.state/
+# Built by scripts/build-client.ts (npm run build), also inside the Docker image.
+public/assets/
+public/index.html
+test-results/
+playwright-report/
+sbom/

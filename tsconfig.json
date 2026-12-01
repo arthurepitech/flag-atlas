@@ -1,0 +1,22 @@
+{
+  // Server, shared types, scripts and tests. Node runs the .ts files directly (type stripping),
+  // so this config only type-checks: erasable syntax only, explicit .ts import extensions.
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2023"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true
+  },
+  "include": ["server.ts", "src", "shared", "scripts", "test"]
+}

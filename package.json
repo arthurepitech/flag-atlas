@@ -1,0 +1,47 @@
+{
+  "name": "flag-atlas",
+  "version": "2.0.0",
+  "description": "Real time flag and map quiz for two: a friend, the computer, or your own AI model",
+  "private": true,
+  "type": "module",
+  "main": "server.ts",
+  "scripts": {
+    "start": "node server.ts",
+    "dev": "npm run build && node --watch server.ts",
+    "build": "node scripts/build-client.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "verify": "npm run typecheck && npm run build && npm test && npm run check && npm run lint",
+    "check": "node scripts/check-data.ts",
+    "add-country": "node scripts/add-country.ts",
+    "add-language": "node scripts/add-language.ts",
+    "build-map": "node scripts/build-map.ts",
+    "test:e2e": "playwright test",
+    "lint": "knip && madge --circular --extensions ts server.ts src shared client scripts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.2",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-server": "^3.0.4",
+    "@types/topojson-simplify": "^3.0.3",
+    "@types/topojson-specification": "^1.0.5",
+    "@types/ws": "^8.18.1",
+    "d3-geo": "^3.1.1",
+    "esbuild": "^0.28.2",
+    "knip": "^6.49.0",
+    "madge": "^8.0.0",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
+    "typescript": "^5.9.3"
+  }
+}

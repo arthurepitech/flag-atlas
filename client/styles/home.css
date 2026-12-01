@@ -1,0 +1,109 @@
+/* Home: hero with a wall of flags, the play panel, how to play, recent games. */
+.home-hero {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(var(--s5), 5vw, var(--s8));
+  align-items: center; padding: clamp(0px, 2vw, var(--s4)) 0 clamp(var(--s6), 5vw, var(--s7));
+}
+.home-langs { margin-top: var(--s5); gap: 6px; }
+.home-langs .ui-choice__item { gap: 6px; padding: 0 var(--s3); }
+
+.flag-wall {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(var(--s2), 1.4vw, 14px);
+  transform: rotate(-4deg); padding: 10px;
+}
+.wall-flag {
+  display: block; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: var(--card);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 6%), var(--shadow);
+  animation: drift 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.6s);
+}
+.wall-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes drift { to { translate: 0 -10px; } }
+
+/* Two columns side by side: play and the history on the left, how to play on the right. */
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.home-col { display: grid; gap: var(--s5); min-width: 0; }
+.home-col .panel + .panel { margin-top: 0; }
+
+.play__hint { margin: 0; }
+.play__create { display: grid; gap: var(--s4); margin-top: var(--s5); }
+
+/* Public games: one row per game, updated live; the nickname form opens in the row. */
+.public .panel__head { justify-content: flex-start; }
+.live { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 4px var(--good-soft); }
+.public__list { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.public__list:empty { display: none; }
+.public__empty { margin: 0; }
+.public-game {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main open" "seats open";
+  gap: var(--s1) var(--s3); align-items: center; padding: var(--s3); border-radius: var(--radius-control); background: var(--paper);
+}
+.public-game__main { grid-area: main; display: grid; gap: 6px; min-width: 0; }
+.public-game__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.public-game__meta { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.public-game__meta .tag { gap: 4px; }
+.public-game__meta .icon { width: 12px; height: 12px; }
+.public-game__seats { grid-area: seats; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: .84rem; font-weight: 600; }
+.public-game__seats .icon { width: 14px; height: 14px; color: var(--ink-3); }
+.public-game__open { grid-area: open; }
+.public-game__join { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
+.join-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); }
+.opponents { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s4) 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: .9rem; font-weight: 600; }
+.opponents li { display: inline-flex; align-items: center; gap: var(--s2); }
+.opponents__icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); }
+.opponents__icon .icon { width: 16px; height: 16px; }
+.opponents__icon--bot { background: var(--sea-soft); color: var(--sea); }
+.opponents__icon--sparkle { background: var(--accent-soft); color: var(--accent-text); }
+
+.steps { display: grid; gap: var(--s4); margin: var(--s4) 0 0; padding: 0; list-style: none; counter-reset: step; color: var(--ink-2); font-size: .94rem; }
+.steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s3); counter-increment: step; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--paper-2); color: var(--ink); font: 600 .9rem/1 var(--display);
+}
+
+.history { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.hist { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s3); align-items: center; min-height: 60px; padding: 10px var(--s3); border-radius: var(--radius-control); background: var(--paper); }
+.hist__mode { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--card); color: var(--ink-2); }
+.hist__main { display: grid; min-width: 0; }
+.hist__who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.hist__main small { color: var(--ink-3); font-size: .8rem; }
+.hist__end { display: grid; justify-items: end; gap: 3px; }
+.hist__score { color: var(--ink-2); font: 600 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hist__score b { color: var(--ink); }
+.hist__badge { padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; background: var(--paper-2); color: var(--ink-2); white-space: nowrap; }
+.hist--win .hist__badge { background: var(--good-soft); color: var(--good); }
+.hist--loss .hist__badge { background: var(--bad-soft); color: var(--bad); }
+.history-panel > .btn { margin-top: var(--s4); }
+.history-panel > .btn .icon:last-child { margin-left: auto; color: var(--ink-3); }
+
+.about-teaser { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s4); align-items: center; text-decoration: none; transition: border-color .15s, transform .15s; }
+.about-teaser__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-control); background: var(--paper-2); color: var(--accent); }
+.about-teaser__text { display: grid; gap: 2px; }
+.about-teaser__text b { font: 600 1.05rem/1.2 var(--display); }
+.about-teaser__text small { color: var(--ink-3); font-size: .86rem; }
+.about-teaser > .icon { color: var(--accent); }
+.about-teaser:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+
+@media (max-width: 900px) {
+  /* One column: the public games come right after "Start playing". */
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-col { display: contents; }
+  .play { order: 1; }
+  .public { order: 2; }
+  .history-panel { order: 3; }
+  .rules { order: 4; }
+  .about-teaser { order: 5; }
+}
+/* Tablets keep the flags beside the title; phones put them on top. */
+@media (max-width: 700px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding-top: 0; }
+  .flag-wall { order: -1; width: min(100%, 520px); transform: rotate(-3deg); }
+}
+/* Phones: two rows of flags are enough, the play panel comes sooner. */
+@media (max-width: 480px) {
+  .home-langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-langs .ui-choice__item { padding: 0 var(--s2); font-size: .88rem; }
+}
+@media (max-width: 560px) {
+  .wall-flag:nth-child(n + 11) { display: none; }
+  .home-hero { padding-bottom: var(--s5); }
+}
