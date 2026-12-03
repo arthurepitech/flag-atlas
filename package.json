@@ -23,7 +23,7 @@
     "node": ">=22.18"
   },
   "dependencies": {
-    "ws": "^8.21.3"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
