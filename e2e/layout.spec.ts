@@ -78,6 +78,27 @@ test.describe('on a 360 px phone', () => {
     });
   }
 
+  // The most missed countries are whatever a player missed: the longest names, missed often, must
+  // still fit beside their count (a random game once pushed the German stats 10 px too wide).
+  for (const lang of LANGUAGES) {
+    test(`the stats fit with the longest country names, in ${lang}`, async ({ page }) => {
+      const missed = ['CF', 'GQ', 'PG', 'DO', 'KN', 'VC', 'AG', 'GW', 'LI', 'TM'];
+      const game = {
+        id: 'long-names', at: Date.now(), mode: 'flags', replay: false, answered: 120,
+        rounds: Array.from({ length: 12 }, () => missed.map((code) => [code, 0])).flat(),
+        me: { name: 'Arthur', score: 0 }, others: [{ name: 'Bot', lang, score: 1, kind: 'bot' }],
+      };
+      await page.addInitScript(([code, history]) => {
+        localStorage.setItem('flagatlas.prefs', JSON.stringify({ lang: code }));
+        localStorage.setItem('flagatlas.history', history);
+      }, [lang, JSON.stringify([game])] as const);
+      await page.goto('/');
+      await page.locator('#openStats').click();
+      await expect(page.locator('.missed li')).toHaveCount(missed.length);
+      await fits(page, 'stats, longest names');
+    });
+  }
+
   test('reconnecting to a game fits too, with the banner under the bar', async ({ page }) => {
     await page.routeWebSocket(/\/ws$/, (ws) => ws.close());
     await page.addInitScript(() => sessionStorage.setItem('flagatlas.session', JSON.stringify({ code: 'QWXZ', token: 't'.repeat(24), playerId: 'p1' })));

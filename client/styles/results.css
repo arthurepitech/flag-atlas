@@ -137,6 +137,9 @@
 .missed li:first-child { border-top: 0; }
 .missed img { width: 36px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
 .missed .muted { font-size: .88rem; white-space: nowrap; }
+/* A long country name gives way to its count: it wraps, hyphenated in the page's language, and a
+   word that still cannot fit breaks. */
+.missed .grow { hyphens: auto; overflow-wrap: anywhere; }
 
 .empty-state { display: grid; justify-items: center; gap: var(--s4); max-width: 420px; margin: var(--s7) auto 0; text-align: center; }
 .empty-state .icon { width: 36px; height: 36px; color: var(--ink-3); }
